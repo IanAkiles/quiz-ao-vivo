@@ -50,6 +50,10 @@ O modelo está em [tecnologia.json](tecnologia.json). Os quizzes criados pelo pa
 
 ## Hospedagem
 
+[Publicar no Render](https://render.com/deploy?repo=https://github.com/IanAkiles/quiz-ao-vivo)
+
+O [render.yaml](render.yaml) configura um serviço Node.js gratuito. Após a publicação, abra `/?mode=host` no endereço HTTPS do serviço e use o QR Code para entrar pelo celular. O cliente escolhe `wss://` automaticamente. Os próximos commits exigem uma nova publicação manual para evitar reinícios durante partidas.
+
 O servidor Node.js atende HTTP e WebSocket na mesma porta. Para hospedar, use um serviço que mantenha um processo Node.js ativo, aceite WebSocket e encaminhe o tráfego para a porta configurada em `PORT`. O GitHub Pages serve arquivos estáticos e não executa `server.js`.
 
 | Configuração | Valor |

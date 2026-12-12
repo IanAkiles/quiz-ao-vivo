@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: tech-quiz-ianakiles
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "24.15.0"
