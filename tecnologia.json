@@ -1,0 +1,138 @@
+{
+  "id": "tecnologia",
+  "title": "Tecnologia",
+  "durationSec": 20,
+  "questions": [
+    {
+      "category": "Hardware",
+      "title": "O computador por dentro",
+      "prompt": "Qual é a principal função do processador (CPU)?",
+      "options": [
+        "Executar instruções dos programas",
+        "Fornecer energia ao computador",
+        "Guardar arquivos após o desligamento",
+        "Conectar o cabo de rede"
+      ],
+      "correctIndex": 0,
+      "explanation": "A CPU lê e executa instruções. O SSD armazena os programas e a fonte fornece energia.",
+      "art": 0
+    },
+    {
+      "category": "Redes",
+      "title": "Caminhos da internet",
+      "prompt": "Você digita o nome de um site. Qual serviço encontra o endereço IP correspondente?",
+      "options": [
+        "Bluetooth",
+        "DNS",
+        "USB",
+        "GPS"
+      ],
+      "correctIndex": 1,
+      "explanation": "O DNS consulta registros que associam nomes de domínio a endereços IP.",
+      "art": 1
+    },
+    {
+      "category": "Inteligência artificial",
+      "title": "Aprendizado de máquina",
+      "prompt": "Como um filtro de spam pode aprender a reconhecer mensagens indesejadas?",
+      "options": [
+        "Aumentando o brilho da tela",
+        "Analisando exemplos já classificados",
+        "Apagando todos os anexos",
+        "Trocando a fonte do texto"
+      ],
+      "correctIndex": 1,
+      "explanation": "No aprendizado supervisionado, exemplos marcados como spam ou legítimos ajudam o modelo a reconhecer padrões.",
+      "art": 2
+    },
+    {
+      "category": "Periféricos",
+      "title": "Entrada de dados",
+      "prompt": "Qual imagem mostra o dispositivo usado para digitar um texto?",
+      "options": [
+        {
+          "printIndex": 0
+        },
+        {
+          "printIndex": 3
+        },
+        {
+          "printIndex": 1
+        }
+      ],
+      "correctIndex": 1,
+      "explanation": "O teclado envia ao computador as teclas pressionadas. As outras imagens mostram um processador e um roteador.",
+      "art": 3
+    },
+    {
+      "category": "Web",
+      "title": "Construção de páginas",
+      "prompt": "Qual linguagem define a estrutura de uma página com títulos, parágrafos e links?",
+      "options": [
+        "CSS",
+        "SQL",
+        "HTML",
+        "Python"
+      ],
+      "correctIndex": 2,
+      "explanation": "HTML organiza o conteúdo em elementos. CSS controla a apresentação desses elementos.",
+      "art": 4
+    },
+    {
+      "category": "Nuvem",
+      "title": "Arquivos em equipe",
+      "prompt": "Duas pessoas precisam editar o mesmo documento ao mesmo tempo. Qual é a melhor opção?",
+      "options": [
+        "Compartilhar um documento online com permissão de edição",
+        "Enviar uma captura de tela",
+        "Imprimir duas cópias",
+        "Enviar um PDF por e-mail"
+      ],
+      "correctIndex": 0,
+      "explanation": "Um editor colaborativo sincroniza as alterações de várias pessoas no mesmo documento.",
+      "art": 5
+    },
+    {
+      "category": "Banco de dados",
+      "title": "Consultas em SQL",
+      "prompt": "Qual comando SQL consulta os dados de uma tabela?",
+      "options": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "correctIndex": 2,
+      "explanation": "SELECT consulta os registros. INSERT adiciona linhas, UPDATE altera valores e DELETE remove linhas.",
+      "art": 6
+    },
+    {
+      "category": "Programação",
+      "title": "Lógica de código",
+      "prompt": "Uma variável começa em 2. Um laço soma 3 a ela quatro vezes. Qual é o valor final?",
+      "options": [
+        "9",
+        "14",
+        "20",
+        "24"
+      ],
+      "correctIndex": 1,
+      "explanation": "A cada repetição, o valor aumenta em três. A sequência é 2, 5, 8, 11 e 14.",
+      "art": 7
+    },
+    {
+      "category": "Segurança digital",
+      "title": "Acesso à conta",
+      "prompt": "Além da senha, qual opção acrescenta um segundo fator de autenticação?",
+      "options": [
+        "Código temporário de um aplicativo autenticador",
+        "Repetir a mesma senha",
+        "Nome de usuário",
+        "Uma dica de senha"
+      ],
+      "correctIndex": 0,
+      "explanation": "O aplicativo gera um código no dispositivo que você possui. A senha representa algo que você sabe.",
+      "art": 8
+    }
+  ]
+}

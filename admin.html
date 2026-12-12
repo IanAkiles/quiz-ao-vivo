@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meus quizzes · Tech Quiz</title>
+<style>
+@font-face{font-family:Oswald;src:url(/assets/oswald.woff2);font-weight:200 700}
+@font-face{font-family:Mono;src:url(/assets/dm-mono-400.woff2)}
+*{box-sizing:border-box}
+body{margin:0;color:#132354;background:#f3f6ff;font:16px/1.45 Arial,sans-serif}
+header,main{max-width:1150px;margin:auto;padding:20px}
+header,nav,.line,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ccd5ee}
+header strong,h1,h2{font-family:Oswald,sans-serif;margin:0;font-weight:550}
+header strong{font-size:25px;letter-spacing:-.5px}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:24px}
+button,.button,select,input,textarea{font:inherit;border:1px solid #c5cfea;padding:10px 12px;color:inherit;background:white;border-radius:8px;max-width:100%;min-width:0}
+button,.button{cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}
+button:hover,.button:hover{border-color:#254cdc}
+.primary{background:#193ee0;color:white;border-color:#193ee0}
+:disabled,[aria-disabled=true]{opacity:.5;cursor:default;pointer-events:none}
+label{display:grid;gap:5px;font-size:14px;font-weight:bold;min-width:0}
+input,textarea,select{width:100%;font-weight:normal;font-size:16px}
+textarea{resize:vertical}
+nav{margin-bottom:20px}
+nav select{width:auto;flex:1;min-width:170px}
+.line>*{flex:1;min-width:130px}
+.line .time{flex:0 1 164px}
+#status{margin:8px 0 20px;color:#3c5077;min-height:22px;font-size:15px}
+#status.error{color:#a30c31;font-weight:bold}
+main>section{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+aside,article{min-width:0}
+aside button{display:block;text-align:left;width:100%;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#items{max-height:52vh;overflow:auto}
+#items button[aria-current=true]{background:#182858;color:white}
+article{background:white;border:1px solid #dbe2f6;padding:clamp(14px,3vw,30px);border-radius:16px;display:grid;gap:16px}
+.actions{justify-content:space-between}
+#remove{color:#9c1431}
+#options{display:grid;gap:8px}
+.choice{display:flex;align-items:center;gap:8px}
+.choice label{display:flex;flex-direction:row;align-items:center;gap:6px;font:15px Mono;cursor:pointer;padding:5px}
+.choice input[type=radio]{width:20px;height:20px;accent-color:#193ee0}
+#preview{height:92px;width:69px;object-fit:contain;background-size:300% 300%;border-radius:6px;flex:none}
+#custom{flex:2;min-width:180px}
+details{padding:10px 0;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+p{margin:6px 0 12px}
+#add{background:#a9f4e1;border-color:#69ddc0}
+#counter{font:13px Mono;margin:6px 0 12px}
+[hidden]{display:none!important}
+@media(max-width:720px){main>section{grid-template-columns:1fr;gap:6px}#items{display:flex;gap:6px;overflow:auto}#items button{flex:0 0 150px}header,main{padding:14px}.actions{gap:6px}}
+</style>
+</head>
+<body>
+<header><strong>TECH QUIZ</strong><div class="actions"><button id="save" class="primary">Salvar quiz</button><a class="button" id="play" target="_blank" rel="noopener">Abrir telão ↗</a></div></header>
+<main>
+<h1>Meus quizzes</h1>
+<p id="status" role="status">Abrindo biblioteca…</p>
+<fieldset id="editor" disabled style="margin:0;padding:0;border:0;min-width:0">
+<nav><select id="library" aria-label="Escolha um quiz"></select><button id="new">Novo quiz</button><button id="copy">Criar cópia</button></nav>
+<div class="line"><label>Nome do quiz<input id="title" maxlength="48"></label><label class="time">Segundos por rodada<input type="number" id="time" min="5" max="300"></label></div>
+<details><summary>Importar perguntas do Excel</summary>
+<p><a href="/modelo.xlsx" download>Baixar planilha de exemplo (.xlsx)</a></p>
+<p>Use a primeira aba de um arquivo .xlsx. Na primeira linha, escreva os cabeçalhos na ordem abaixo. Em Correta, use A, B, C ou D. As linhas entram no fim do quiz.</p>
+<p>Categoria · Título · Pergunta · A · B · C · D · Correta · Explicação</p>
+<input type="file" accept=".xlsx" id="excel" aria-label="Planilha Excel"></details>
+</fieldset>
+<section>
+<aside><p id="counter"></p><div id="items"></div><button id="add">+ Adicionar pergunta</button></aside>
+<article id="question" hidden>
+<div class="actions"><h2 id="heading"></h2><button id="remove">Excluir pergunta</button></div>
+<div class="line"><label>Categoria<input id="category" maxlength="32"></label><label>Título curto<input id="caption" maxlength="60"></label></div>
+<label>Pergunta<textarea id="prompt" maxlength="240" rows="2"></textarea></label>
+<div class="line"><div id="preview" role="img" aria-label="Imagem da pergunta"></div><label>Ilustração<select id="art"></select></label>
+<label id="custom">Imagem do computador<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label><button id="clear" hidden>Remover imagem</button></div>
+<label>Formato<select id="format"><option value="text">Quatro alternativas de texto</option><option value="visual">Três imagens da galeria</option></select></label>
+<div><p>Marque a alternativa correta</p><div id="options"></div></div>
+<label>Explicação após a rodada<textarea id="explanation" maxlength="450" rows="3"></textarea></label>
+</article>
+</section>
+</main>
+<script src="/node_modules/read-excel-file/bundle/read-excel-file.min.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

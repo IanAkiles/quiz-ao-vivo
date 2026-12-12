@@ -1,0 +1,14 @@
+{
+  "name": "quiz-ao-vivo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-server.cjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4",
+    "read-excel-file": "5.8.8",
+    "ws": "8.23.2"
+  }
+}
