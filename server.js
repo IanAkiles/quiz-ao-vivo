@@ -13,7 +13,7 @@ const { WebSocketServer } = require('ws');
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
-const ROUND_SECONDS = Number(process.env.ROUND_SECONDS || 20);
+const ROUND_SECONDS = Number(process.env.ROUND_SECONDS || 30);
 if (!Number.isFinite(ROUND_SECONDS) || ROUND_SECONDS * 1000 < 1 || ROUND_SECONDS * 1000 > 2147483647) {
   throw new Error('ROUND_SECONDS precisa produzir um temporizador entre 1 ms e 2147483647 ms.');
 }

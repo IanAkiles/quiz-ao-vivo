@@ -7,6 +7,8 @@ const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 const { test } = require('node:test');
 const WebSocket = require('ws');
+const tech = require('./tecnologia.json');
+assert.equal(tech.durationSec, 30);
 
 const correct = [0, 1, 1, 1, 2, 0, 2, 1, 0];
 
@@ -157,7 +159,9 @@ test('partida circular de nove rodadas pelo protocolo real', { timeout: 60_000 }
     const confirmation = await alice.next('SYNC_STATE', (m) => m.you.answered);
     if (played !== 2) host.send('HOST_END_ROUND_NOW');
     const result = await host.next('ROUND_REVEALED');
-    const me = (await alice.next('ROUND_REVEALED')).you;
+    const feedback = await alice.next('ROUND_REVEALED');
+    assert.equal(feedback.reveal.explanation, tech.questions[index].explanation);
+    const me = feedback.you;
     const began = opened.roundEndsAt - opened.durationSec * 1000;
     const speedAt = (ms) => Math.round(500 * Math.max(0, 1 - (ms - began) / (opened.durationSec * 1000)));
     const bonus = me.result.speedBonus;

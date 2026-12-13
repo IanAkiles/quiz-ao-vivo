@@ -148,7 +148,7 @@ $('library').onchange = () => {
   task(async () => edit(await request('?id='+id)));
 };
 $('new').onclick = () => {
-  if (discard()) edit({title:'',durationSec:20,questions:[]});
+  if (discard()) edit({title:'',durationSec:30,questions:[]});
 };
 $('copy').onclick = () => {
   edit({title:(quiz.title.slice(0,38) + ' · cópia'),durationSec:quiz.durationSec,questions:structuredClone(quiz.questions)});
