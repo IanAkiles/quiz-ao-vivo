@@ -326,6 +326,16 @@ input{font:inherit;color:inherit}
 
 .p-center{display:flex;flex-direction:column;align-items:center;text-align:center}
 #sWait{padding-top:48px}
+#sGallery{min-height:100%;justify-content:center;gap:24px;overflow:hidden}
+.p-frame{width:min(75%,42vh,42dvh);aspect-ratio:567/763;position:relative;
+  outline:8px solid #fffdf8;box-shadow:0 0 0 10px var(--ink),0 16px 24px #211c1833}
+.p-frame .art{position:absolute;inset:0;width:100%;height:100%}
+.p-frame .art + .art{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .p-frame .art:only-child{animation:unveil var(--fade) ease-in-out}
+  .p-frame .art + .art{animation:frameOut var(--fade) ease-in-out}
+}
+@keyframes frameOut{from{opacity:1}to{opacity:0}}
 .p-emblem{width:160px;height:auto;aspect-ratio:3 / 4;box-shadow:0 0 0 8px #C5D7FF, 0 4px 18px 8px rgba(19,35,84,.07)}
 .p-name{max-width:100%;margin-top:28px;font:italic 400 20px/1.3 var(--serif);overflow-wrap:anywhere}
 .p-status{margin-top:14px;font:400 11px/1.7 var(--mono);letter-spacing:.08em;text-align:center}
@@ -525,7 +535,7 @@ input{font:inherit;color:inherit}
           <span id="qRound"></span>
           <span class="timer" id="qTimer" role="timer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-            <b id="qClock">00:20</b>
+            <b id="qClock">00:30</b>
           </span>
           <span id="qAnswered" aria-live="polite"></span>
         </div>
@@ -634,10 +644,15 @@ input{font:inherit;color:inherit}
       <p class="p-status pulse" id="waitStatus" role="status"></p>
     </section>
 
+    <section class="p-screen p-center" id="sGallery" hidden>
+      <div class="p-frame" id="galleryFrame" aria-hidden="true"></div>
+      <p class="p-kicker" id="galleryRound" role="status"></p>
+    </section>
+
     <section class="p-screen" id="sAnswer" hidden>
       <div class="pa-top">
         <span id="paRound"></span>
-        <span class="timer" id="paTimer" role="timer"><b id="paClock">00:20</b></span>
+        <span class="timer" id="paTimer" role="timer"><b id="paClock">00:30</b></span>
       </div>
       <div class="q-bar"><i id="paBar"></i></div>
       <div class="pa-q"><h2 id="paPrompt"></h2><div class="art" id="paThumb" role="img" aria-label="Imagem da rodada"></div></div>
@@ -2129,7 +2144,7 @@ function startPlayer() {
 
   /* ---- telas ---- */
   function showScreen(id) {
-    for (const screen of ['sJoin', 'sWait', 'sAnswer', 'sResult', 'sFinal']) $(screen).hidden = screen !== id;
+    for (const screen of ['sJoin', 'sWait', 'sGallery', 'sAnswer', 'sResult', 'sFinal']) $(screen).hidden = screen !== id;
     if (P.screen !== id) $('pMain').scrollTop = 0;
     if (P.screen !== id) {
       if (id === 'sAnswer') sound.open();
@@ -2145,6 +2160,20 @@ function startPlayer() {
     setText($('waitStatus'), P.you.waitingForNextRound
       ? (P.isLastRound ? 'ÚLTIMA RODADA · AGUARDE O PÓDIO' : 'VOCÊ JOGA NA PRÓXIMA RODADA')
       : 'NA SALA · OLHE PARA O TELÃO');
+  }
+
+  function showGallery() {
+    const frame = $('galleryFrame');
+    if (P.screen === 'sGallery' && frame.dataset.round === P.roundKey) return;
+    frame.dataset.round = P.roundKey;
+    const q = P.question;
+    const previous = P.played.at(-1);
+    const fade = Math.min(900, Math.max(0, P.answeringStartsAt - serverNow()) * 0.8);
+    frame.style.setProperty('--fade', fade + 'ms');
+    frame.replaceChildren(roundArt(q.roundIndex, q.veilArt));
+    if (previous !== undefined) frame.append(roundArt(previous));
+    setText($('galleryRound'), `Rodada ${pad2(q.roundIndex + 1)} / ${pad2(q.totalRounds)}`);
+    showScreen('sGallery');
   }
 
   function buildAnswer() {
@@ -2228,6 +2257,7 @@ function startPlayer() {
     const revealed = P.phase === 'REVEAL' || P.phase === 'LEADERBOARD';
     if (P.phase === 'FINISHED') { renderFinal(); showScreen('sFinal'); }
     else if (P.you.waitingForNextRound) { renderWait(); showScreen('sWait'); }
+    else if (P.phase === 'ROUND_INTRO' && P.question) showGallery();
     else if (P.phase === 'ANSWERING' && P.question) { showScreen('sAnswer'); renderAnswer(notice); }
     else if (revealed && P.you.result) { renderResult(); showScreen('sResult'); }
     else { renderWait(); showScreen('sWait'); }
@@ -2263,7 +2293,7 @@ function startPlayer() {
   function apply(m) {
     if (m.rounds) { rounds = m.rounds; roomPin = m.pin; }
     if (!m.you) return;
-    for (const key of ['pin', 'phase', 'roundIndex', 'isLastRound', 'durationSec', 'answeringStartsAt', 'roundEndsAt', 'question']) {
+    for (const key of ['pin', 'phase', 'roundIndex', 'played', 'isLastRound', 'durationSec', 'answeringStartsAt', 'roundEndsAt', 'question']) {
       if (key in m) P[key] = m[key];
     }
     if (P.phase === 'ROUND_INTRO' || P.phase === 'ANSWERING' || P.phase === 'LOBBY') P.reveal = null;
