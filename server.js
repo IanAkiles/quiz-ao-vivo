@@ -26,6 +26,8 @@ const IDLE_ROOM_MS = 30 * 60 * 1000;
 const publicFiles = new Map([
   ['/index.html', 'text/html; charset=utf-8'],
   ['/assets/tech.png', 'image/png'],
+  ['/assets/favicon.svg', 'image/svg+xml'],
+  ['/assets/tech-quiz.jpg', 'image/jpeg'],
   ['/admin.html', 'text/html; charset=utf-8'],
   ['/admin.js', 'text/javascript; charset=utf-8'],
   ['/modelo.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
@@ -658,6 +660,28 @@ const server = http.createServer((req, res) => {
   }
   // Lista fechada: servir arquivos livremente exporia o gabarito em /server.js
   const file = pathname === '/' ? '/index.html' : pathname === '/admin' ? '/admin.html' : pathname;
+  if (file === '/assets/arcane.mp3') {
+    const track = path.join(__dirname, 'assets', 'arcane.mp3');
+    return fs.stat(track, (err, stat) => {
+      if (err) { res.writeHead(404); return res.end(); }
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+      const start = range ? Number(range[1]) : 0;
+      const end = Math.min(stat.size - 1, range?.[2] ? Number(range[2]) : stat.size - 1);
+      if (start > end) {
+        res.writeHead(416, {'Content-Range': 'bytes */' + stat.size});
+        return res.end();
+      }
+      if (range) res.setHeader('Content-Range', 'bytes ' + start + '-' + end + '/' + stat.size);
+      res.writeHead(range ? 206 : 200, {
+        'Accept-Ranges':'bytes', 'Content-Type':'audio/mpeg',
+        'Content-Length':end-start+1, 'Cache-Control':'public, max-age=86400'
+      });
+      if (req.method === 'HEAD') return res.end();
+      const stream = fs.createReadStream(track, {start, end});
+      res.on('close', () => stream.destroy());
+      stream.on('error', () => res.destroy()).pipe(res);
+    });
+  }
   if (publicFiles.has(file)) {
     return fs.readFile(path.join(__dirname, file.slice(1)), (err, body) => {
       if (err) {
