@@ -401,7 +401,7 @@ function scoreAnswer(room, player, answer, q) {
 }
 
 /** Os pontos só são aplicados aqui, para o placar não denunciar quem acertou. */
-function revealRound(room) {
+function revealRound(room, finish = false) {
   if (room.phase !== 'ANSWERING') return;
   clearTimers(room);
   const q = room.questions[room.roundIndex];
@@ -426,6 +426,7 @@ function revealRound(room) {
   room.reveal = { ...entry, distribution, answeredCount: room.answers.size };
 
   const common = { ...baseState(room), reveal: room.reveal };
+  if (finish) return finishGame(room);
   broadcast(room, 'ROUND_REVEALED', common, {
     hostExtra: { players: leaderboard(room), history: room.history },
   });
@@ -550,6 +551,13 @@ const handlers = {
   HOST_END_ROUND_NOW(ws) {
     const room = hostRoom(ws);
     if (room) revealRound(room);
+  },
+
+  HOST_FINISH_GAME(ws, msg) {
+    const room = hostRoom(ws);
+    if (!room || msg.fromRound !== room.roundIndex || msg.startsAt !== room.answeringStartsAt) return;
+    if (room.phase === 'ANSWERING') revealRound(room, true);
+    else if (room.phase === 'REVEAL' || room.phase === 'LEADERBOARD') finishGame(room);
   },
 
   HOST_OPEN_LEADERBOARD(ws) {

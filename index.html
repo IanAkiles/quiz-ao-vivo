@@ -228,6 +228,9 @@ input{font:inherit;color:inherit}
 
 .q-controls{display:flex;gap:calc(18 * var(--w));margin-top:calc(42 * var(--w));min-height:max(44px, calc(50 * var(--w)))}
 .q-controls.hold{visibility:hidden}
+.finish-game{display:block;margin:6px auto 0;padding:0 12px;min-height:36px;color:#912e36;
+  font:500 13px/1.3 var(--mono);text-decoration:underline;text-underline-offset:3px}
+.finish-game:hover{background:#912e3610;border-radius:6px}
 
 .acc{margin-top:calc(36 * var(--w));border-top:1px solid var(--ink-35);border-bottom:1px solid var(--ink-35)}
 .acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
@@ -570,6 +573,7 @@ input{font:inherit;color:inherit}
           <button type="button" class="btn-outline" id="btnBoard" hidden>VER PLACAR</button>
           <button type="button" class="btn-ink full" id="btnNext" hidden>PRÓXIMA RODADA →</button>
         </div>
+        <button type="button" class="finish-game" hidden>Encerrar partida</button>
         <div class="acc" id="qAcc">
           <button type="button" class="acc-head" id="qAccHead" aria-expanded="false" aria-controls="qAccBody">
             <span>Resposta e explicação</span><i aria-hidden="true">+</i>
@@ -622,6 +626,7 @@ input{font:inherit;color:inherit}
     <footer>
       <div class="drawer-meta"><span id="boardRound">Aguardando</span><span id="boardCount">0 participantes</span></div>
       <button type="button" class="btn-ink full" id="boardNext">INICIAR PARTIDA →</button>
+      <button type="button" class="finish-game" hidden>Encerrar partida</button>
     </footer>
   </aside>
 
@@ -1602,6 +1607,10 @@ function startHost() {
   }
   function renderNext() {
     const lobby = G.phase === 'LOBBY';
+    for (const end of finishButtons) {
+      end.hidden = G.phase !== 'ANSWERING' && !isRevealed();
+      end.disabled = Boolean(advancing);
+    }
     const button = $('boardNext');
     const label = advancing ? 'AVANÇANDO…' : G.isLastRound ? 'PÓDIO FINAL →' : 'PRÓXIMA RODADA →';
     $('btnNext').disabled = button.disabled = isOpenRound() || Boolean(advancing);
@@ -2074,6 +2083,14 @@ function startHost() {
   $('prevBtn').addEventListener('click', () => { cancelPending(); gallery?.step(-1); });
   $('nextBtn').addEventListener('click', () => { cancelPending(); gallery?.step(1); });
   $('capAction').addEventListener('click', resume);
+  const finishButtons = document.querySelectorAll('#host .finish-game');
+  for (const end of finishButtons) end.onclick = () => {
+    if (advancing || (G.phase !== 'ANSWERING' && !isRevealed())) return;
+    const message = G.phase === 'ANSWERING'
+      ? 'Encerrar a partida agora? As respostas já recebidas serão pontuadas e o pódio será exibido.'
+      : 'Encerrar a partida e mostrar o pódio com os pontos atuais?';
+    if (confirm(message)) command('HOST_FINISH_GAME', { fromRound: G.roundIndex, startsAt: G.answeringStartsAt });
+  };
   $('btnEnd').addEventListener('click', () => command('HOST_END_ROUND_NOW'));
   $('btnNext').addEventListener('click', next);
   $('btnBoard').addEventListener('click', () => {

@@ -203,4 +203,17 @@ test('partida circular de nove rodadas pelo protocolo real', { timeout: 60_000 }
   assert.equal(reset.you.waitingForNextRound, false);
   assert.equal(reset.you.result, null);
   assert.deepEqual(reset.played, []);
+  host.send('HOST_START_GAME', {roundIndex:0, reducedMotion:true});
+  const live = await host.next('PHASE_CHANGED', m => m.phase === 'ANSWERING');
+  const end = {fromRound:0, startsAt:live.answeringStartsAt};
+  alice.send('HOST_FINISH_GAME', end);
+  host.send('HOST_FINISH_GAME', {...end, startsAt:0});
+  alice.send('PLAYER_ANSWER', {roundIndex:0, choice:0});
+  await alice.next('SYNC_STATE', m => m.you.answered);
+  host.send('HOST_FINISH_GAME', end);
+  const early = await host.next('GAME_FINISHED');
+  assert.deepEqual(early.played,[0]);
+  assert.equal(early.podium[0].correctCount,1);
+  assert.equal(early.history.length,1);
+  assert.equal((await alice.next('GAME_FINISHED')).you.score,early.podium[0].score);
 });
