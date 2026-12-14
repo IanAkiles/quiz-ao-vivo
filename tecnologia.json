@@ -1,48 +1,48 @@
 {
   "id": "tecnologia",
-  "title": "Tecnologia",
+  "title": "Informática básica",
   "durationSec": 30,
   "questions": [
     {
-      "category": "Hardware",
-      "title": "O computador por dentro",
-      "prompt": "Qual é a principal função do processador (CPU)?",
+      "category": "Arquivos",
+      "title": "O trabalho da aula",
+      "prompt": "Você salvou um texto com o nome Tarefa.txt. O que é Tarefa.txt?",
       "options": [
-        "Executar instruções dos programas",
-        "Fornecer energia ao computador",
-        "Guardar arquivos após o desligamento",
-        "Conectar o cabo de rede"
+        "Um arquivo de texto",
+        "Uma pasta",
+        "Um programa",
+        "Uma tecla"
       ],
       "correctIndex": 0,
-      "explanation": "A CPU lê e executa instruções. O SSD armazena os programas e a fonte fornece energia.",
+      "explanation": "Um arquivo guarda informações. Neste exemplo, Tarefa é o nome e .txt indica que o arquivo contém texto simples.",
       "art": 0
     },
     {
-      "category": "Redes",
-      "title": "Caminhos da internet",
-      "prompt": "Você digita o nome de um site. Qual serviço encontra o endereço IP correspondente?",
+      "category": "Organização",
+      "title": "Material escolar",
+      "prompt": "Para que serve uma pasta no computador?",
       "options": [
-        "Bluetooth",
-        "DNS",
-        "USB",
-        "GPS"
+        "Digitar um texto",
+        "Imprimir uma atividade",
+        "Organizar arquivos e outras pastas",
+        "Abrir a internet"
       ],
-      "correctIndex": 1,
-      "explanation": "O DNS consulta registros que associam nomes de domínio a endereços IP.",
+      "correctIndex": 2,
+      "explanation": "Uma pasta reúne itens relacionados. Você pode guardar textos, fotos e outras pastas dentro de uma pasta chamada Escola.",
       "art": 1
     },
     {
-      "category": "Inteligência artificial",
-      "title": "Aprendizado de máquina",
-      "prompt": "Como um filtro de spam pode aprender a reconhecer mensagens indesejadas?",
+      "category": "Organização",
+      "title": "Tudo no lugar",
+      "prompt": "Ana criou a pasta Escola e, dentro dela, a pasta Fotos. Qual é a subpasta de Escola?",
       "options": [
-        "Aumentando o brilho da tela",
-        "Analisando exemplos já classificados",
-        "Apagando todos os anexos",
-        "Trocando a fonte do texto"
+        "Documentos",
+        "Escola",
+        "Área de Trabalho",
+        "Fotos"
       ],
-      "correctIndex": 1,
-      "explanation": "No aprendizado supervisionado, exemplos marcados como spam ou legítimos ajudam o modelo a reconhecer padrões.",
+      "correctIndex": 3,
+      "explanation": "Uma subpasta é uma pasta dentro de outra. Ao abrir Escola, Ana encontra Fotos dentro dela.",
       "art": 2
     },
     {
@@ -65,73 +65,73 @@
       "art": 3
     },
     {
-      "category": "Web",
-      "title": "Construção de páginas",
-      "prompt": "Qual linguagem define a estrutura de uma página com títulos, parágrafos e links?",
+      "category": "Windows",
+      "title": "Primeira atividade",
+      "prompt": "No Explorador de Arquivos, você abriu Escola. Qual atalho cria uma nova pasta ali?",
       "options": [
-        "CSS",
-        "SQL",
-        "HTML",
-        "Python"
+        "Ctrl + P",
+        "Ctrl + Shift + N",
+        "Ctrl + V",
+        "Ctrl + Z"
       ],
-      "correctIndex": 2,
-      "explanation": "HTML organiza o conteúdo em elementos. CSS controla a apresentação desses elementos.",
+      "correctIndex": 1,
+      "explanation": "Segure Ctrl e Shift e pressione N. Digite Atividades e pressione Enter. Agora Atividades é uma subpasta de Escola.",
       "art": 4
     },
     {
-      "category": "Nuvem",
-      "title": "Arquivos em equipe",
-      "prompt": "Duas pessoas precisam editar o mesmo documento ao mesmo tempo. Qual é a melhor opção?",
+      "category": "Organização",
+      "title": "Encontre o trabalho",
+      "prompt": "O caminho é Escola > Atividades > Tarefa.txt. Você já abriu Escola. Qual é o próximo passo?",
       "options": [
-        "Compartilhar um documento online com permissão de edição",
-        "Enviar uma captura de tela",
-        "Imprimir duas cópias",
-        "Enviar um PDF por e-mail"
+        "Abrir Fotos",
+        "Criar outra pasta Escola",
+        "Abrir Atividades",
+        "Abrir Entregas"
       ],
-      "correctIndex": 0,
-      "explanation": "Um editor colaborativo sincroniza as alterações de várias pessoas no mesmo documento.",
+      "correctIndex": 2,
+      "explanation": "Leia o caminho da esquerda para a direita. Abra Escola, depois Atividades e, por último, Tarefa.txt.",
       "art": 5
     },
     {
-      "category": "Banco de dados",
-      "title": "Consultas em SQL",
-      "prompt": "Qual comando SQL consulta os dados de uma tabela?",
+      "category": "Atalhos",
+      "title": "Uma segunda via",
+      "prompt": "Você selecionou Tarefa.txt. Qual atalho copia o arquivo sem retirar o original da pasta?",
       "options": [
-        "DELETE",
-        "INSERT",
-        "SELECT",
-        "UPDATE"
+        "Ctrl + C",
+        "Ctrl + X",
+        "Ctrl + V",
+        "Ctrl + Z"
       ],
-      "correctIndex": 2,
-      "explanation": "SELECT consulta os registros. INSERT adiciona linhas, UPDATE altera valores e DELETE remove linhas.",
+      "correctIndex": 0,
+      "explanation": "Ctrl + C copia o item selecionado para a área de transferência. O arquivo original fica no mesmo lugar.",
       "art": 6
     },
     {
-      "category": "Programação",
-      "title": "Lógica de código",
-      "prompt": "Uma variável começa em 2. Um laço soma 3 a ela quatro vezes. Qual é o valor final?",
+      "category": "Atalhos",
+      "title": "Pasta de destino",
+      "prompt": "Você copiou Tarefa.txt e abriu a pasta Entregas. Qual atalho cola o arquivo nessa pasta?",
       "options": [
-        "9",
-        "14",
-        "20",
-        "24"
+        "Ctrl + X",
+        "Ctrl + C",
+        "Ctrl + P",
+        "Ctrl + V"
       ],
-      "correctIndex": 1,
-      "explanation": "A cada repetição, o valor aumenta em três. A sequência é 2, 5, 8, 11 e 14.",
+      "correctIndex": 3,
+      "explanation": "Ctrl + V cola o que você copiou. Agora há uma cópia em Entregas e o original continua em Atividades.",
       "art": 7
     },
     {
-      "category": "Segurança digital",
-      "title": "Acesso à conta",
-      "prompt": "Além da senha, qual opção acrescenta um segundo fator de autenticação?",
+      "category": "Atalhos",
+      "title": "Mudança de planos",
+      "prompt": "No Explorador de Arquivos, como mover um arquivo para outra pasta sem deixar uma cópia na origem?",
       "options": [
-        "Código temporário de um aplicativo autenticador",
-        "Repetir a mesma senha",
-        "Nome de usuário",
-        "Uma dica de senha"
+        "Ctrl + C e depois Ctrl + V",
+        "Ctrl + X e depois Ctrl + V",
+        "Ctrl + V e depois Ctrl + C",
+        "Ctrl + C e depois Ctrl + Z"
       ],
-      "correctIndex": 0,
-      "explanation": "O aplicativo gera um código no dispositivo que você possui. A senha representa algo que você sabe.",
+      "correctIndex": 1,
+      "explanation": "Selecione o arquivo e use Ctrl + X para recortar. Abra a pasta de destino e use Ctrl + V para colar. O arquivo passa para a nova pasta.",
       "art": 8
     }
   ]

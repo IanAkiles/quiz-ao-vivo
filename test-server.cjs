@@ -10,7 +10,7 @@ const WebSocket = require('ws');
 const tech = require('./tecnologia.json');
 assert.equal(tech.durationSec, 30);
 
-const correct = [0, 1, 1, 1, 2, 0, 2, 1, 0];
+const correct = [0, 2, 3, 1, 1, 2, 0, 3, 1];
 
 test('partida circular de nove rodadas pelo protocolo real', { timeout: 60_000 }, async (t) => {
   const child = spawn(process.execPath, [path.join(__dirname, 'server.js')], {

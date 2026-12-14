@@ -229,7 +229,7 @@ $('save').onclick = () => task(async () => {
   const data = {...quiz};
   if (data.id === 'tecnologia') {
     delete data.id;
-    if (data.title === 'Tecnologia') data.title = 'Tecnologia · cópia';
+    if (data.title === 'Informática básica') data.title += ' · cópia';
   }
   const saved = await request('',data);
   Object.assign(quiz,saved,{title:data.title});

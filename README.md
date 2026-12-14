@@ -2,7 +2,7 @@
 
 Quiz de tecnologia para jogar em grupo. O apresentador controla a partida no telão e cada participante responde pelo navegador do celular. A sala usa um PIN de quatro dígitos e um QR Code.
 
-O quiz incluído tem nove perguntas sobre hardware, redes, inteligência artificial, periféricos, web, nuvem, bancos de dados, programação e segurança digital.
+O quiz de Informática básica tem nove perguntas de 30 segundos sobre arquivos, pastas, subpastas, teclado e atalhos do Windows.
 
 ## Rodar no computador do apresentador
 
@@ -29,7 +29,7 @@ No celular, `localhost` aponta para o próprio aparelho. Use o IP do computador.
 
 ## Criar um quiz
 
-No computador do servidor, abra [Meus quizzes](http://localhost:3000/admin). Escolha **Novo quiz** ou edite o modelo **Tecnologia** e salve uma cópia.
+No computador do servidor, abra [Meus quizzes](http://localhost:3000/admin). Escolha **Novo quiz** ou edite o modelo **Informática básica** e salve uma cópia.
 
 - Cadastre de 1 a 36 perguntas e escolha de 5 a 300 segundos por rodada.
 - Use quatro alternativas de texto ou três imagens da galeria. Marque a resposta correta e escreva a explicação.
@@ -64,7 +64,7 @@ O servidor Node.js atende HTTP e WebSocket na mesma porta. Para hospedar, use um
 | Porta | `PORT`, padrão `3000` |
 | Tempo opcional | `ROUND_SECONDS` substitui o tempo definido no quiz |
 
-Use uma única instância para manter todos os participantes na mesma sala. O painel e a abertura de quizzes personalizados exigem acesso local pelo computador do servidor. Em uma hospedagem remota, o endereço público permite jogar o modelo de tecnologia. O painel precisa de autenticação e de uma adaptação do controle de acesso para uso remoto.
+Use uma única instância para manter todos os participantes na mesma sala. O painel e a abertura de quizzes personalizados exigem acesso local pelo computador do servidor. Em uma hospedagem remota, o endereço público permite jogar o modelo de informática básica. O painel precisa de autenticação e de uma adaptação do controle de acesso para uso remoto.
 
 O repositório contém as respostas do modelo. Para uma competição com perguntas inéditas, crie um quiz local pelo painel e mantenha a pasta de dados privada.
 
