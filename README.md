@@ -2,7 +2,7 @@
 
 Quiz de tecnologia para jogar em grupo. O apresentador controla a partida no telão e cada participante responde pelo navegador do celular. A sala usa um PIN de quatro dígitos e um QR Code.
 
-O quiz de Informática básica tem nove perguntas de 30 segundos sobre arquivos, pastas, subpastas, teclado e atalhos do Windows.
+O quiz de Informática básica tem nove perguntas de 30 segundos em três blocos de três perguntas sobre hardware e software, atalhos do Windows e criação de pastas e subpastas.
 
 ## Rodar no computador do apresentador
 

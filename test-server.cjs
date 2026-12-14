@@ -10,7 +10,7 @@ const WebSocket = require('ws');
 const tech = require('./tecnologia.json');
 assert.equal(tech.durationSec, 30);
 
-const correct = [0, 2, 3, 1, 1, 2, 0, 3, 1];
+const correct = [0, 2, 1, 1, 3, 0, 2, 3, 1];
 
 test('partida circular de nove rodadas pelo protocolo real', { timeout: 60_000 }, async (t) => {
   const child = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
@@ -128,7 +128,7 @@ test('partida circular de nove rodadas pelo protocolo real', { timeout: 60_000 }
   assert.equal((await host.next('SYNC_STATE')).phase, 'ANSWERING');
   bob.send('PLAYER_ANSWER', { roundIndex: 3, choice: 0 });
   const firstResult = await host.next('ROUND_REVEALED');
-  assert.deepEqual(firstResult.reveal.distribution, [1, 1, 0]);
+  assert.deepEqual(firstResult.reveal.distribution, [1, 1, 0, 0]);
   const firstWinner = (await alice.next('ROUND_REVEALED')).you;
   assert.equal(firstWinner.roundsPlayed, 1);
   assert.equal(firstWinner.score, 500 + firstWinner.result.speedBonus);

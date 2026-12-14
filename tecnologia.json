@@ -4,50 +4,36 @@
   "durationSec": 30,
   "questions": [
     {
-      "category": "Arquivos",
-      "title": "O trabalho da aula",
-      "prompt": "Você salvou um texto com o nome Tarefa.txt. O que é Tarefa.txt?",
+      "category": "Hardware e software",
+      "title": "Partes do computador",
+      "prompt": "Qual destas opções é uma peça física do computador, também chamada de hardware?",
       "options": [
-        "Um arquivo de texto",
-        "Uma pasta",
-        "Um programa",
-        "Uma tecla"
+        "Mouse",
+        "Jogo de cartas digital",
+        "Navegador de internet",
+        "Editor de texto"
       ],
       "correctIndex": 0,
-      "explanation": "Um arquivo guarda informações. Neste exemplo, Tarefa é o nome e .txt indica que o arquivo contém texto simples.",
+      "explanation": "O mouse é uma peça que você pode tocar. As partes físicas do computador formam o hardware.",
       "art": 0
     },
     {
-      "category": "Organização",
-      "title": "Material escolar",
-      "prompt": "Para que serve uma pasta no computador?",
+      "category": "Hardware e software",
+      "title": "No computador",
+      "prompt": "Qual destas opções é um programa de computador, também chamado de software?",
       "options": [
-        "Digitar um texto",
-        "Imprimir uma atividade",
-        "Organizar arquivos e outras pastas",
-        "Abrir a internet"
+        "Monitor",
+        "Teclado",
+        "Calculadora do Windows",
+        "Impressora"
       ],
       "correctIndex": 2,
-      "explanation": "Uma pasta reúne itens relacionados. Você pode guardar textos, fotos e outras pastas dentro de uma pasta chamada Escola.",
+      "explanation": "A calculadora do Windows é um programa que faz contas. Os programas e aplicativos são chamados de software.",
       "art": 1
     },
     {
-      "category": "Organização",
-      "title": "Tudo no lugar",
-      "prompt": "Ana criou a pasta Escola e, dentro dela, a pasta Fotos. Qual é a subpasta de Escola?",
-      "options": [
-        "Documentos",
-        "Escola",
-        "Área de Trabalho",
-        "Fotos"
-      ],
-      "correctIndex": 3,
-      "explanation": "Uma subpasta é uma pasta dentro de outra. Ao abrir Escola, Ana encontra Fotos dentro dela.",
-      "art": 2
-    },
-    {
-      "category": "Periféricos",
-      "title": "Entrada de dados",
+      "category": "Hardware e software",
+      "title": "Teclado",
       "prompt": "Qual imagem mostra o dispositivo usado para digitar um texto?",
       "options": [
         {
@@ -61,77 +47,91 @@
         }
       ],
       "correctIndex": 1,
-      "explanation": "O teclado envia ao computador as teclas pressionadas. As outras imagens mostram um processador e um roteador.",
+      "explanation": "O teclado tem teclas para digitar letras, números e sinais. Ele é uma peça física do computador.",
       "art": 3
     },
     {
-      "category": "Windows",
-      "title": "Primeira atividade",
-      "prompt": "No Explorador de Arquivos, você abriu Escola. Qual atalho cria uma nova pasta ali?",
+      "category": "Teclas de atalho",
+      "title": "Texto selecionado",
+      "prompt": "No Windows, qual atalho copia um texto selecionado?",
       "options": [
-        "Ctrl + P",
-        "Ctrl + Shift + N",
         "Ctrl + V",
-        "Ctrl + Z"
+        "Ctrl + C",
+        "Ctrl + Z",
+        "Ctrl + X"
       ],
       "correctIndex": 1,
-      "explanation": "Segure Ctrl e Shift e pressione N. Digite Atividades e pressione Enter. Agora Atividades é uma subpasta de Escola.",
-      "art": 4
+      "explanation": "Ctrl + C faz uma cópia do texto selecionado. O texto original fica onde está.",
+      "art": 2
     },
     {
-      "category": "Organização",
-      "title": "Encontre o trabalho",
-      "prompt": "O caminho é Escola > Atividades > Tarefa.txt. Você já abriu Escola. Qual é o próximo passo?",
+      "category": "Teclas de atalho",
+      "title": "Edição de texto",
+      "prompt": "No Windows, qual atalho cola um texto que você copiou?",
       "options": [
-        "Abrir Fotos",
-        "Criar outra pasta Escola",
-        "Abrir Atividades",
-        "Abrir Entregas"
-      ],
-      "correctIndex": 2,
-      "explanation": "Leia o caminho da esquerda para a direita. Abra Escola, depois Atividades e, por último, Tarefa.txt.",
-      "art": 5
-    },
-    {
-      "category": "Atalhos",
-      "title": "Uma segunda via",
-      "prompt": "Você selecionou Tarefa.txt. Qual atalho copia o arquivo sem retirar o original da pasta?",
-      "options": [
-        "Ctrl + C",
-        "Ctrl + X",
-        "Ctrl + V",
-        "Ctrl + Z"
-      ],
-      "correctIndex": 0,
-      "explanation": "Ctrl + C copia o item selecionado para a área de transferência. O arquivo original fica no mesmo lugar.",
-      "art": 6
-    },
-    {
-      "category": "Atalhos",
-      "title": "Pasta de destino",
-      "prompt": "Você copiou Tarefa.txt e abriu a pasta Entregas. Qual atalho cola o arquivo nessa pasta?",
-      "options": [
-        "Ctrl + X",
-        "Ctrl + C",
         "Ctrl + P",
+        "Ctrl + X",
+        "Ctrl + C",
         "Ctrl + V"
       ],
       "correctIndex": 3,
-      "explanation": "Ctrl + V cola o que você copiou. Agora há uma cópia em Entregas e o original continua em Atividades.",
+      "explanation": "Clique onde quer inserir o texto e pressione Ctrl + V para colar.",
+      "art": 4
+    },
+    {
+      "category": "Teclas de atalho",
+      "title": "Última ação",
+      "prompt": "Você apagou uma palavra sem querer. Qual atalho desfaz a última ação em um editor de texto no Windows?",
+      "options": [
+        "Ctrl + Z",
+        "Ctrl + C",
+        "Ctrl + V",
+        "Ctrl + P"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ctrl + Z desfaz a última ação. Se você acabou de apagar uma palavra, ela volta a aparecer.",
+      "art": 5
+    },
+    {
+      "category": "Pastas e subpastas",
+      "title": "Organização",
+      "prompt": "Para que serve criar uma pasta no computador?",
+      "options": [
+        "Aumentar o volume",
+        "Mudar o brilho da tela",
+        "Organizar arquivos",
+        "Desligar o computador"
+      ],
+      "correctIndex": 2,
+      "explanation": "Uma pasta ajuda a reunir arquivos em um só lugar. Por exemplo, você pode criar uma pasta para guardar fotos.",
+      "art": 6
+    },
+    {
+      "category": "Pastas e subpastas",
+      "title": "Menu Novo",
+      "prompt": "No Explorador de Arquivos do Windows, qual opção do menu Novo cria uma pasta?",
+      "options": [
+        "Documento de texto",
+        "Imagem",
+        "Atalho",
+        "Pasta"
+      ],
+      "correctIndex": 3,
+      "explanation": "Escolha Novo e depois Pasta. Digite um nome e pressione Enter para confirmar.",
       "art": 7
     },
     {
-      "category": "Atalhos",
-      "title": "Mudança de planos",
-      "prompt": "No Explorador de Arquivos, como mover um arquivo para outra pasta sem deixar uma cópia na origem?",
+      "category": "Pastas e subpastas",
+      "title": "Uma dentro da outra",
+      "prompt": "Como criar uma subpasta dentro de uma pasta que já existe?",
       "options": [
-        "Ctrl + C e depois Ctrl + V",
-        "Ctrl + X e depois Ctrl + V",
-        "Ctrl + V e depois Ctrl + C",
-        "Ctrl + C e depois Ctrl + Z"
+        "Renomear a pasta existente",
+        "Abrir a pasta e criar outra dentro dela",
+        "Apagar a pasta existente",
+        "Mudar o ícone da pasta"
       ],
       "correctIndex": 1,
-      "explanation": "Selecione o arquivo e use Ctrl + X para recortar. Abra a pasta de destino e use Ctrl + V para colar. O arquivo passa para a nova pasta.",
+      "explanation": "Uma subpasta é uma pasta dentro de outra. Por exemplo, dentro de Fotos você pode criar uma pasta chamada Viagens.",
       "art": 8
     }
   ]
