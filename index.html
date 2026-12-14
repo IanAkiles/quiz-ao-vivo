@@ -263,8 +263,8 @@ input{font:inherit;color:inherit}
 /* ========================= drawer ========================= */
 .drawer{position:fixed;top:0;right:0;z-index:40;height:100%;display:flex;flex-direction:column;background:var(--drawer);
   width:max(280px, calc(387 * var(--w)));padding:calc(28 * var(--w)) calc(28 * var(--w)) calc(28 * var(--w)) calc(32 * var(--w));
-  transform:translateX(101%);visibility:hidden;transition:transform .45s cubic-bezier(.1,.85,.2,1),visibility 0s .45s}
-.drawer.open{transform:translateX(0);visibility:visible;transition:transform .45s cubic-bezier(.1,.85,.2,1);
+  transform:translateX(101%);visibility:hidden;transition:transform .18s ease-out,visibility 0s .18s}
+.drawer.open{transform:translateX(0);visibility:visible;transition:transform .18s ease-out;
   box-shadow:-18px 0 40px rgba(19,35,84,.08)}
 .drawer>header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .drawer h2{font:600 calc(26 * var(--w))/1.1 var(--cond)}
@@ -408,6 +408,8 @@ input{font:inherit;color:inherit}
   .q-controls{gap:12px;margin-top:26px}
   .btn-outline{width:100%}
   .q-controls .btn-ink{width:100%}
+  .q-controls{flex-wrap:wrap}
+  #btnBoard,#btnNext{flex:1 1 138px;padding:0 8px}
   .acc{margin-top:28px}
   .band{margin-top:48px;padding:30px 20px 60px}
   .band h3{max-width:640px;margin:0 auto;font-size:26px}
@@ -548,7 +550,8 @@ input{font:inherit;color:inherit}
         <div class="options concealed" id="qOptions"></div>
         <div class="q-controls" id="qControls">
           <button type="button" class="btn-outline" id="btnEnd">ENCERRAR RODADA</button>
-          <button type="button" class="btn-ink full" id="btnBoard">VER PLACAR →</button>
+          <button type="button" class="btn-outline" id="btnBoard" hidden>VER PLACAR</button>
+          <button type="button" class="btn-ink full" id="btnNext" hidden>PRÓXIMA RODADA →</button>
         </div>
         <div class="acc" id="qAcc">
           <button type="button" class="acc-head" id="qAccHead" aria-expanded="false" aria-controls="qAccBody">
@@ -1194,7 +1197,8 @@ async function createGallery(stage, hooks, cards) {
   let needsRender = true;
   function resize() {
     needsRender = true;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    // Limita a carga da galeria em telões de alta resolução.
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(2073600 / (innerWidth * innerHeight))));
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
     camera.fov = innerWidth >= innerHeight ? 56 : 70;
@@ -1288,6 +1292,8 @@ async function createGallery(stage, hooks, cards) {
       else if (!rig.opened) rig.openStart = performance.now();
     },
     setSpoiler(next) {
+      if (!next?.veil && !next?.hide?.length) next = null;
+      if (next?.index === spoiler?.index) return;
       needsRender = true;
       const touched = new Set([spoiler?.index, next?.index].filter((i) => i !== undefined));
       spoiler = next;
@@ -1383,6 +1389,10 @@ function startHost() {
     if (isOpenRound() || G.phase === 'LOBBY') G.reveal = null;
     else if (m.reveal) G.reveal = m.reveal;
     if (G.phase === 'LOBBY') G.history = {};
+    if (advancing) {
+      if (!isRevealed() || advancing.key !== roundKey() || advancing.pin !== G.pin) clearAdvance();
+      else if (m.type === 'SYNC_STATE') sendAdvance();
+    }
     persist();
   }
 
@@ -1485,6 +1495,8 @@ function startHost() {
     $('qControls').classList.toggle('hold', G.phase === 'ROUND_INTRO');
     $('btnEnd').hidden = !isOpenRound();
     $('btnBoard').hidden = isOpenRound();
+    $('btnNext').hidden = !shown;
+    renderNext();
     $('qAccHead').disabled = !shown;
     if (!shown) setAccordion(false);
     rich($('qExpl'), shown ? G.reveal.explanation : '');
@@ -1568,12 +1580,18 @@ function startHost() {
     const reached = lobby ? 0 : G.played.length + (G.played.includes(G.roundIndex) || G.phase === 'FINISHED' ? 0 : 1);
     setText($('boardRound'), `Rodada ${reached} de ${G.rounds.length}`);
     setText($('boardCount'), plural(G.players.length, 'Player'));
+    renderNext();
+  }
+  function renderNext() {
+    const lobby = G.phase === 'LOBBY';
     const button = $('boardNext');
-    button.disabled = isOpenRound();
+    const label = advancing ? 'AVANÇANDO…' : G.isLastRound ? 'PÓDIO FINAL →' : 'PRÓXIMA RODADA →';
+    $('btnNext').disabled = button.disabled = isOpenRound() || Boolean(advancing);
+    setText($('btnNext'), label);
     setText(button, lobby ? 'INICIAR PARTIDA →'
       : isOpenRound() ? 'RODADA EM CURSO'
         : G.phase === 'FINISHED' ? 'VER PÓDIO →'
-          : G.isLastRound ? 'PÓDIO FINAL →' : 'PRÓXIMA RODADA →');
+          : label);
   }
   const refreshDrawer = () => { if (drawerOpen()) renderDrawer(); };
   function openDrawer() {
@@ -1674,7 +1692,8 @@ function startHost() {
     if (onIt && resume) { open(); return; }
     setView('gallery');
     if (!onIt) gallery.focus('outer', G.roundIndex, { instant: reduced });
-    setTimeout(open, reduced ? 0 : 950);
+    const remaining = G.answeringStartsAt - serverNow();
+    setTimeout(open, reduced ? 0 : Math.max(0, Math.min(950, remaining - 300)));
   }
 
   /** Ativa ANSWERING exatamente em answeringStartsAt, pelo relógio do servidor. */
@@ -1710,7 +1729,36 @@ function startHost() {
     if (!net?.send(type, { reducedMotion: motionMQ.matches, ...payload })) toast('Reconectando. Tente novamente em instantes.');
   }
   const start = (roundIndex = 0) => command('HOST_START_GAME', { roundIndex });
-  const next = () => command('HOST_NEXT_ROUND', { fromRound: G.roundIndex });
+  let advancing = null;
+  function clearAdvance() {
+    clearTimeout(advancing?.timer);
+    advancing = null;
+    renderNext();
+  }
+  function next() {
+    if (advancing || !isRevealed()) return;
+    advancing = { key: roundKey(), pin: G.pin, retries: 0 };
+    renderNext();
+    sendAdvance();
+  }
+  function advanceTimeout() {
+    clearAdvance();
+    toast('Sem confirmação. Tente avançar novamente.');
+  }
+  function sendAdvance() {
+    const pending = advancing;
+    clearTimeout(pending.timer);
+    // O servidor valida fromRound. Reenviar o mesmo avanço não pula perguntas.
+    const sent = net.send('HOST_NEXT_ROUND', { fromRound: G.roundIndex, reducedMotion: motionMQ.matches });
+    pending.timer = setTimeout(() => {
+      if (advancing !== pending) return;
+      if (++pending.retries === 1 && sent && net.open) return sendAdvance();
+      if (pending.retries > 2) return advanceTimeout();
+      toast('Sincronizando a sala…');
+      pending.timer = setTimeout(advanceTimeout, 5000);
+      net.restart();
+    }, sent ? 1500 : 0);
+  }
   function resume() {
     if (G.phase === 'LOBBY') start(0);
     else if (G.phase === 'FINISHED') goList();
@@ -1742,8 +1790,8 @@ function startHost() {
       applySpoilers();
       if (G.view === 'page') { if (G.pageKey === roundKey()) renderPageState(); else renderPage(); }
     } else if (m.phase === 'LEADERBOARD') {
-      if (G.view === 'page') renderPageState();
-      openDrawer();
+      // O placar já abriu no clique. Não reinicie a animação ao receber a confirmação.
+      return;
     } else if (m.phase === 'LOBBY') {
       clearTimeout(openTimer);
       applySpoilers();
@@ -1817,6 +1865,7 @@ function startHost() {
       sound.chime();
     },
     JOIN_ERROR(m) {
+      if (advancing) clearAdvance();
       if (m.code === 'SESSION_REPLACED') { $('takeover').hidden = false; return; }
       if (m.code === 'ROOM_NOT_FOUND' || m.code === 'HOST_AUTH_FAILED') {
         store.del('sessionStorage', hostKey);
@@ -1977,6 +2026,7 @@ function startHost() {
   $('nextBtn').addEventListener('click', () => { cancelPending(); gallery?.step(1); });
   $('capAction').addEventListener('click', resume);
   $('btnEnd').addEventListener('click', () => command('HOST_END_ROUND_NOW'));
+  $('btnNext').addEventListener('click', next);
   $('btnBoard').addEventListener('click', () => {
     if (G.phase === 'REVEAL') command('HOST_OPEN_LEADERBOARD');
     openDrawer();

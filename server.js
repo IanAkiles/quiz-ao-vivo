@@ -18,7 +18,7 @@ if (!Number.isFinite(ROUND_SECONDS) || ROUND_SECONDS * 1000 < 1 || ROUND_SECONDS
   throw new Error('ROUND_SECONDS precisa produzir um temporizador entre 1 ms e 2147483647 ms.');
 }
 const INTRO_MS = 1250;
-const ALL_ANSWERED_DELAY_MS = 400;
+const ALL_ANSWERED_DELAY_MS = 120;
 const DISCONNECT_GRACE_MS = 3000; // um celular que piscou a rede não encerra a rodada na hora
 const MAX_ROOMS = 500;
 const MAX_PLAYERS = 200;

@@ -114,7 +114,7 @@ test('partida circular de nove rodadas pelo protocolo real', { timeout: 60_000 }
   assert.equal(accepted.you.score, 0);
   alice.send('PLAYER_ANSWER', { roundIndex: 3, choice: 0 });
   assert.equal((await alice.next('SYNC_STATE')).you.choice, 1);
-  await delay(650); // ultrapassa os 400 ms para todos respondidos, dentro da tolerância de reconexão
+  await delay(650); // ultrapassa a espera após a última resposta, dentro da tolerância de reconexão
   bob = await client();
   bob.send('PLAYER_REJOIN', { pin, playerId: bobJoined.you.playerId });
   const resumed = await bob.next('SYNC_STATE');
@@ -159,6 +159,8 @@ test('partida circular de nove rodadas pelo protocolo real', { timeout: 60_000 }
     const confirmation = await alice.next('SYNC_STATE', (m) => m.you.answered);
     if (played !== 2) host.send('HOST_END_ROUND_NOW');
     const result = await host.next('ROUND_REVEALED');
+    // Um reenvio atrasado da rodada anterior não pode avançar a rodada atual.
+    host.send('HOST_NEXT_ROUND', { fromRound: previous, reducedMotion: true });
     const feedback = await alice.next('ROUND_REVEALED');
     assert.equal(feedback.reveal.explanation, tech.questions[index].explanation);
     const me = feedback.you;
