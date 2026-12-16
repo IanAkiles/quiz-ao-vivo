@@ -79,3 +79,7 @@ O teste inicia um servidor temporário em uma porta livre, simula nove rodadas p
 ## Créditos
 
 A galeria usa Three.js e as fontes DM Mono, Newsreader e Oswald. As licenças dos arquivos distribuídos estão em [assets/licenses](assets/licenses/).
+
+## Ensaio antes da aula
+
+No computador do telão, abra uma sala descartável e escaneie o QR Code com um celular conectado ao Wi-Fi que os alunos usarão. Entre com um nome fictício, responda uma pergunta e confira se o placar atualiza no telão. Os bots ajudam a validar as rodadas, mas não verificam o acesso dos celulares pela rede da escola. Baixe o CSV antes de reiniciar o servidor se precisar guardar o resultado da sessão.
